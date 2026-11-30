@@ -194,7 +194,7 @@ def blocks(path):
     return out
 
 # figure -> the thing that must appear within 200 characters of it
-WINDOWED = {"186,699": r"90 ?day", "962": r"90 ?day"}
+WINDOWED = {"236,823": r"90 ?day", "1,009": r"90 ?day"}
 BANNED = {
     r"free forever": "an unqualified promise about the future",
     r"forever free": "an unqualified promise about the future",
