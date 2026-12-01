@@ -706,6 +706,9 @@ pre {
 .status-split h3 { margin: 0 0 8px; font-size: var(--step-0); }
 .status-split p { margin: 0 0 12px; color: var(--ink-2); font-size: var(--step--1); max-width: 46ch; }
 .status-split a { font-size: var(--step--1); }
+/* Two links under the "ships today" card. Inline anchors separated by a newline collapse to
+   a single space, which reads as one broken link rather than two. */
+.status-split .links { display: flex; flex-wrap: wrap; gap: 22px; }
 @media (max-width: 760px) {
   .status-split { grid-template-columns: 1fr; }
   .status-split > div + div { border-left: 0; border-top: 1px solid var(--line); }
