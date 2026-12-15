@@ -315,6 +315,39 @@ if not bad:
 sys.exit(1 if bad else 0)
 GEN
 
+# Above the live section because it needs no network: below it, `--local` skipped it, so an embed could
+# only be caught after it was published.
+echo "--- no page asks a third party for anything ---"
+# Tags are joined onto one line first: a <video> with its poster on the next line was invisible to a
+# line-by-line grep, and so was <video> itself, which the list did not name.
+EXT=$(find . -name '*.html' -not -path './node_modules/*' -exec cat {} + | tr '\n' ' ' \
+      | grep -oE '<(script|link|img|iframe|source|video|audio|track|embed|object)[^>]*' \
+      | grep -oE '(src|href|poster|data)="https?://[^"]*"' | grep -v 'i-ops\.dev' | sort -u)
+if [ -z "$EXT" ]; then ok "every stylesheet, script, icon, image and video is same-origin"
+else bad "off-site resource request(s):"; printf '          %s\n' $EXT; fi
+
+
+echo "--- every file a page plays or shows is one that gets published ---"
+# assets/ is git-ignored, so a video put there worked on this machine and would have been missing live.
+run python3 - <<'PYEOF'
+import glob, html, re, subprocess, sys
+tracked = set(subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True).stdout.split("\n"))
+missing, seen = [], 0
+for page in subprocess.run(["git", "ls-files", "*.html"], capture_output=True, text=True).stdout.split("\n"):
+    if not page:
+        continue
+    text = re.sub(r"<!--.*?-->", "", open(page, encoding="utf-8").read(), flags=re.S)
+    for tag in re.findall(r"<(?:video|source|img|audio|track)\b[^>]*>", text):
+        for url in re.findall(r'(?:src|poster)="(/[^"?#]+)', tag):
+            seen += 1
+            if html.unescape(url).lstrip("/") not in tracked:
+                missing.append(f"{page}: {url}")
+for one in sorted(set(missing)):
+    print(f"          {one}")
+print(f"  {'FAIL' if missing or not seen else 'PASS'}  {seen} media reference(s), {len(set(missing))} of them not published")
+sys.exit(bool(missing) or not seen)
+PYEOF
+
 if [ "$LIVE" = "0" ]; then
   echo; echo "===== $PASS passed, $FAIL failed (local only) ====="
   [ "$FAIL" -eq 0 ] || exit 1
@@ -373,12 +406,6 @@ done < "$TMP/urls"
 [ "$MATCH" = "$(wc -l < "$TMP/urls" | tr -d ' ')" ] \
   && ok "$MATCH URLs over $(wc -l < "$TMP/files" | tr -d ' ') tracked files, every byte matching" \
   || echo "  ....  $MATCH of $(wc -l < "$TMP/urls" | tr -d ' ') URLs matched"
-
-echo "--- no page asks a third party for anything ---"
-EXT=$(grep -rhoE '<(script|link|img|iframe|source)[^>]*' --include='*.html' . \
-      | grep -oE '(src|href)="https?://[^"]*"' | grep -v 'i-ops\.dev' | sort -u)
-if [ -z "$EXT" ]; then ok "every stylesheet, script, icon and image is same-origin"
-else bad "off-site resource request(s):"; printf '          %s\n' $EXT; fi
 
 echo
 echo "===== $PASS passed, $FAIL failed ====="

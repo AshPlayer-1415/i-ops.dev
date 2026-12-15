@@ -69,6 +69,13 @@
   }
   .signed button:hover { color:var(--ink); }
   .narrow { max-width:62ch; }
+  .demo { margin:36px 0 40px; max-width:880px; }
+  .demo video {
+    display:block; width:100%; height:auto; aspect-ratio:1664/1080; background:var(--ground-2);
+    border:1px solid var(--line); border-radius:var(--radius-field);
+  }
+  .demo video:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .demo figcaption { color:var(--ink-2); font-size:var(--step--1); margin:14px 0 0; max-width:62ch; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -140,6 +147,24 @@
         <a href="/assurance/how-it-works/">See what it prints, screen by screen
         &rarr;</a> &mdash; eight real captures, nothing drawn.
       </p>
+
+      <!-- Served from here on purpose, not embedded from YouTube. /privacy/ says no public page makes
+           a third-party request and names embedded media, and an embed would make that false on
+           load. check-site.sh holds it. preload="none", so nobody downloads 35 MB they did not ask for. -->
+      <figure class="demo" id="demo">
+        <video controls playsinline preload="none" width="1664" height="1080"
+               poster="/assurance/demo/assurance-demo.png"
+               aria-label="Screen recording: assurance installed and run on a small project, after an agent fixes a bug in it">
+          <source src="/assurance/demo/assurance-demo.mp4" type="video/mp4" />
+          <a href="/assurance/demo/assurance-demo.mp4">Download the demo (MP4, 35&nbsp;MB)</a>
+        </video>
+        <figcaption>
+          Watch it run on a small project, in just under four minutes. Recorded 1 December 2026; the
+          report has been laid out more clearly since. It plays from this site, and it is
+          <a href="https://youtu.be/Q2LnSK3Mo7M" target="_blank" rel="noopener noreferrer">on YouTube
+          too</a>.
+        </figcaption>
+      </figure>
 
       <p class="narrow" style="margin-top:18px;">
         One more, for when the question is what a change reaches rather than what it tested:
