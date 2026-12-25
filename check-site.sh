@@ -271,6 +271,7 @@ SCRIPTS = os.environ.get("IOPS_SCRIPTS", "/Users/ashwinthreddy/I-Ops/scripts")
 GENERATED = {
     "the-problem/index.html":            "gen_site_pages.py",
     "products/index.html":               "gen_site_pages.py",
+    "duly/index.html":                   "gen_site_pages.py",
     "open-source/index.html":            "gen_site_pages.py",
     "assurance/use-cases/index.html":    "gen_usecases.py",
     "assurance/how-it-works/index.html": "gen_how_it_works.py",

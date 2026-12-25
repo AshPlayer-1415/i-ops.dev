@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Duly works — I-Ops</title>
+<meta name="description" content="Your AI says it's done. Duly checks. A Mac app that reads what your coding AI really did, shows what it missed, and keeps a person's signature with the work. In private testing." />
+<link rel="icon" href="/favicon.svg?v=8514eddd90" type="image/svg+xml" />
+<link rel="alternate icon" href="/favicon.ico?v=445249498e" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8514eddd90" />
+<link rel="canonical" href="https://i-ops.dev/duly/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="I-Ops" />
+<meta property="og:url" content="https://i-ops.dev/duly/" />
+<meta property="og:title" content="How Duly works — I-Ops" />
+<meta property="og:description" content="Your AI says it's done. Duly checks. A Mac app that reads what your coding AI really did, shows what it missed, and keeps a person's signature with the work. In private testing." />
+<meta property="og:image" content="https://i-ops.dev/og-card.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How Duly works — I-Ops" />
+<meta name="twitter:description" content="Your AI says it's done. Duly checks. A Mac app that reads what your coding AI really did, shows what it missed, and keeps a person's signature with the work. In private testing." />
+<meta name="twitter:image" content="https://i-ops.dev/og-card.png" />
+<link rel="stylesheet" href="/site.css?v=8514eddd90" />
+<style>
+.hero h1.says { max-width: none; }
+@media (min-width: 721px) { .says span { display: block; } }
+.line { list-style: none; margin: clamp(44px, 6vw, 84px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.line li { position: relative; padding: 34px clamp(14px, 2vw, 32px) 0 0; }
+.line li::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 14px; background: var(--ink); }
+.line li::after { content: ""; position: absolute; left: 24px; right: 10px; top: 6px; border-top: 2px solid var(--ink); }
+.line li:last-child::after { display: none; }
+.line .no::before { background: var(--red); }
+.line .no::after { border-top: 2px dashed var(--line-2); }
+.line .yet::before { background: none; border: 2px dashed var(--ink-3); }
+.line b { display: block; font-weight: 400; font-size: var(--step-2); line-height: 1.1; letter-spacing: -0.02em; }
+.line span { display: block; margin-top: 10px; color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; max-width: 26ch; }
+.line .no b, .line .no span { color: var(--red); }
+.line .yet b { color: var(--ink-3); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.shot figcaption { margin: 14px 0; font-size: var(--step--1); line-height: 1.5; color: var(--ink-3); }
+.tell { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 84px); align-items: start; }
+.tell p { color: var(--ink-2); max-width: 40ch; }
+.over p { color: var(--ink-2); }
+.over .shot, .over .two { margin-top: clamp(32px, 4vw, 56px); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
+.asks { margin: clamp(32px, 4vw, 56px) 0 0; }
+.asks > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 10fr); gap: 24px; align-items: baseline; padding: clamp(18px, 2vw, 28px) 0; border-top: 1px solid var(--line); }
+.asks dt { color: var(--ink-3); }
+.asks dd { margin: 0; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink-3); text-wrap: balance; }
+.asks .ours dt, .asks .ours dd { color: var(--ink); }
+.plain { list-style: none; margin: 28px 0 0; padding: 0; }
+.plain li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 860px) {
+  .tell, .two { grid-template-columns: minmax(0, 1fr); }
+  .tell p { max-width: 68ch; }
+}
+@media (max-width: 720px) {
+  .line { grid-template-columns: minmax(0, 1fr); }
+  .line li { padding: 0 0 26px 34px; }
+  .line li::before { top: 5px; }
+  .line li::after { left: 6px; right: auto; top: 27px; bottom: 3px; border-top: 0; border-left: 2px solid var(--ink); }
+  .line .no::after { border-top: 0; border-left: 2px dashed var(--line-2); }
+  .line span { margin-top: 4px; max-width: none; }
+  .asks > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">I&#8209;Ops</a>
+    <nav class="nav-links">
+      <a href="/#problem">The problem</a>
+      <a href="/products/">Products</a>
+      <a href="/partner/">Partner</a>
+    </nav>
+    <a class="btn btn-ghost" href="/products/">Back</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="/#problem">The problem</a>
+    <a href="/products/">Products</a>
+    <a href="/partner/">Partner</a>
+    <a href="/early-access/">Early access</a>
+  </div>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">/ &nbsp; products &nbsp; / &nbsp; duly</span>
+      <h1 class="says">Your AI says it's done. <span>Duly checks.</span></h1>
+      <p class="lede narrow">
+        A Mac app that reads what your coding AI really did, shows you what it missed, and keeps a
+        person's signature with the work.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/early-access/">Ask to try it</a>
+        <a class="btn btn-ghost" href="https://duly.i-ops.dev/help" target="_blank" rel="noopener noreferrer">Read the guide &#8599;</a>
+      </div>
+      <ol class="line">
+        <li><b>Asked</b><span>&ldquo;Add refunds, and a discount for members.&rdquo;</span></li>
+        <li><b>Done</b><span>4 files changed.</span></li>
+        <li class="no"><b>Proven</b><span>It said the tests pass. They haven't run since its last change.</span></li>
+        <li class="yet"><b>Signed</b><span>Nobody yet.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap over">
+      <h2 class="reveal">What your AI missed.</h2>
+      <p>The first thing you see when you open Duly.</p>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/missed-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/missed.avif" type="image/avif" />
+            <img src="/duly/pictures/missed.png" width="1120" height="560" loading="lazy" decoding="async" alt="Duly's first page. It says: Your AI missed 2 things. It said the tests pass, and they haven't run since its last change. It changed a file it was told to leave alone." />
+          </picture>
+          <figcaption>Every screen on this page is Duly itself. The bike shop and the people in it are made up.</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">What it said, beside what happened.</h2>
+        <p>The tests did pass. Then the AI changed three more files, and nothing ran after that.</p>
+        <p>
+          Press one button and Duly runs the tests in a copy, with no internet. Or copy the words for
+          your AI, and paste them there.
+        </p>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/claim-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/claim.avif" type="image/avif" />
+            <img src="/duly/pictures/claim.png" width="900" height="740" loading="lazy" decoding="async" alt="What it said: All tests pass. What happened: the tests passed, then three files changed, and no test ran after that. Below are two buttons: Run the tests now, and It's fine, leave it." />
+          </picture>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap over">
+      <h2 class="reveal">What a push would reach.</h2>
+      <p>
+        Red is trouble nobody has dealt with. Green is dealt with. Duly finds both in your files and in
+        Git, without an AI and without guessing.
+      </p>
+      <div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/reach-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/reach.avif" type="image/avif" />
+            <img src="/duly/pictures/reach.png" width="760" height="989" loading="lazy" decoding="async" alt="Rings around the change, red in the middle. 3 things need you before you push: a file that was to be left alone, a file nobody checked, and a file no test reaches." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/green-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/green.avif" type="image/avif" />
+            <img src="/duly/pictures/green.png" width="760" height="965" loading="lazy" decoding="async" alt="The same rings, all green. Nothing needs you before you push. 4 test files passed after the last change." />
+          </picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">What it brought along.</h2>
+        <p>
+          Duly lists the MCP servers, skills and packages a project uses, and compares them on your Mac
+          with a list of known attacks.
+        </p>
+        <p>Click one to see where it came from. A server or a skill can be taken out, and put back.</p>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/uses-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/uses.avif" type="image/avif" />
+            <img src="/duly/pictures/uses.png" width="900" height="690" loading="lazy" decoding="async" alt="What a project uses: two MCP servers, no skills and 91 packages. One server, called mail, is red, because it was in a known attack." />
+          </picture>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">Show a colleague.</h2>
+        <p>
+          Share what Duly found with somebody in your workspace. You read all of it before it goes. The
+          files themselves stay.
+        </p>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/share-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/share.avif" type="image/avif" />
+            <img src="/duly/pictures/share.png" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: Can you look at the coupons before Friday? Below is everything Maya will see." />
+          </picture>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tell">
+        <div>
+          <h2 class="reveal">Then a person signs.</h2>
+          <p>
+            You, or a colleague you send it to, who needs only a browser. The signature never covers
+            work that came after it.
+          </p>
+        </div>
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/approved-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/approved.avif" type="image/avif" />
+            <img src="/duly/pictures/approved.png" width="900" height="300" loading="lazy" decoding="async" alt="Approved. You allowed this: it changed deploy/shop.toml. It put the file back the way it was. I looked. It is signed with your fingerprint. Anybody can see if your words are changed." />
+          </picture>
+        </figure>
+      </div>
+      <ol class="line">
+        <li><b>Asked</b><span>&ldquo;Add refunds, and a discount for members.&rdquo;</span></li>
+        <li><b>Done</b><span>4 files changed.</span></li>
+        <li><b>Proven</b><span>5 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="reveal">Every tool has its question.</h2>
+      <dl class="asks">
+        <div><dt>Code review</dt><dd>Is the code good?</dd></div>
+        <div><dt>Debugging</dt><dd>Why did it break?</dd></div>
+        <div><dt>Monitoring</dt><dd>Is it running?</dd></div>
+        <div class="ours"><dt>Duly</dt><dd>Did the AI do what it said, and who signed for it?</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">Your code stays on your Mac.</h2>
+        <p>
+          Unless you send some of it yourself. What you email or share from Duly is locked before it
+          leaves, and we can't read what we keep of it.
+        </p>
+        <ul class="plain">
+          <li>It reads only the projects you tick.</li>
+          <li>It never stops your AI, or a push. It shows you, and you decide.</li>
+          <li>It doesn't say the work is right. It says what was checked, and what wasn't. When it can't tell, it says that.</li>
+          <li>It checks work by Claude Code, Codex, and ChatGPT in projects on your Mac. Work by Cursor it can show, but not prove.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/choose-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/choose.avif" type="image/avif" />
+            <img src="/duly/pictures/choose.png" width="900" height="500" loading="lazy" decoding="async" alt="What may Duly look at? Your AI worked in these projects. Duly knows only their names until you choose. Two of four projects are ticked." />
+          </picture>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="reveal">Try it on your own AI's work.</h2>
+      <p class="muted">In private testing, for Macs with Apple silicon and macOS 14 or newer.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/early-access/">Ask to try it</a>
+        <a class="btn btn-ghost" href="https://duly.i-ops.dev/help" target="_blank" rel="noopener noreferrer">Read the guide &#8599;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand">I&#8209;Ops</div>
+      <p class="dim" style="font-size:var(--step--1); margin-top:8px;">Operations Intelligence LLC</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#problem">The problem</a>
+      <a href="/products/">Products</a>
+      <a href="/partner/">Partner</a>
+      <a href="/legal/">Legal</a>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=1ea4b045f5"></script>
+</body>
+</html>
