@@ -50,9 +50,9 @@ is nothing here for it to read yet.
 
 ## Optional
 
-- [Duly](https://i-ops.dev/duly/): a Mac app, in private testing. It reads what a coding agent really
-  did, shows what it missed, and keeps a person's signature with the work. The guide is at
-  https://duly.i-ops.dev/help.
+- [Duly](https://i-ops.dev/duly/): a Mac app, an early version, free. It reads what a coding agent
+  really did, shows what it missed, and keeps a person's signature with the work. Download it at
+  https://duly.i-ops.dev/download. The guide is at https://duly.i-ops.dev/help.
 - [Partner](https://i-ops.dev/partner/): for companies with a workflow to govern.
 - [Early access](https://i-ops.dev/early-access/): the macOS app, in private testing.
 - [Legal](https://i-ops.dev/legal/): terms and privacy.
