@@ -48,6 +48,17 @@
 .asks dt { color: var(--ink-3); }
 .asks dd { margin: 0; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink-3); text-wrap: balance; }
 .asks .ours dt, .asks .ours dd { color: var(--ink); }
+.cases { margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border: 0; min-width: 0; }
+.cases > input { position: absolute; opacity: 0; pointer-events: none; }
+.picks { display: flex; flex-wrap: wrap; gap: 10px; }
+.picks label { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: var(--step--1); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
+.picks label:hover { color: var(--ink); border-color: var(--ink); }
+.case { display: none; margin-top: clamp(28px, 4vw, 52px); }
+.case h3 { margin: 0; font-weight: 400; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; max-width: 24ch; text-wrap: balance; }
+.case > p { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; }
+.case .way { margin: clamp(28px, 3.4vw, 44px) 0 0; font-size: var(--step--1); color: var(--ink-3); }
+.case .line { margin-top: 16px; }
+.case .line b { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.01em; }
 .plain { list-style: none; margin: 28px 0 0; padding: 0; }
 .plain li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.5; }
 @media (max-width: 860px) {
@@ -63,6 +74,25 @@
   .line span { margin-top: 4px; max-width: none; }
   .asks > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
+</style><style>
+#for-alone:checked ~ .case-alone { display: block; }
+#for-alone:checked ~ .picks [for=for-alone] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-alone:focus-visible ~ .picks [for=for-alone] { outline: 2px solid var(--red); outline-offset: 3px; }
+#for-agency:checked ~ .case-agency { display: block; }
+#for-agency:checked ~ .picks [for=for-agency] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-agency:focus-visible ~ .picks [for=for-agency] { outline: 2px solid var(--red); outline-offset: 3px; }
+#for-shop:checked ~ .case-shop { display: block; }
+#for-shop:checked ~ .picks [for=for-shop] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-shop:focus-visible ~ .picks [for=for-shop] { outline: 2px solid var(--red); outline-offset: 3px; }
+#for-finance:checked ~ .case-finance { display: block; }
+#for-finance:checked ~ .picks [for=for-finance] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-finance:focus-visible ~ .picks [for=for-finance] { outline: 2px solid var(--red); outline-offset: 3px; }
+#for-health:checked ~ .case-health { display: block; }
+#for-health:checked ~ .picks [for=for-health] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-health:focus-visible ~ .picks [for=for-health] { outline: 2px solid var(--red); outline-offset: 3px; }
+#for-office:checked ~ .case-office { display: block; }
+#for-office:checked ~ .picks [for=for-office] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+#for-office:focus-visible ~ .picks [for=for-office] { outline: 2px solid var(--red); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -120,9 +150,9 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/missed-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/missed.avif" type="image/avif" />
-            <img src="/duly/pictures/missed.png" width="1120" height="560" loading="lazy" decoding="async" alt="Duly's first page. It says: Your AI missed 2 things. It said the tests pass, and they haven't run since its last change. It changed a file it was told to leave alone." />
+            <img src="/duly/pictures/missed.png" width="1120" height="560" loading="lazy" decoding="async" alt="Duly's first page. It says: Your AI missed 6 things. In Loan approvals, it changed what you said to leave alone. In Patient portal, no test has run since its last change. In Online store, it said the tests pass, and they haven't run since its last change." />
           </picture>
-          <figcaption>Every screen on this page is Duly itself. The bike shop and the people in it are made up.</figcaption>
+          <figcaption>Every screen on this page is Duly itself. The projects and the people in it are made up.</figcaption>
         </figure>
     </div>
   </section>
@@ -141,7 +171,7 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/claim-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/claim.avif" type="image/avif" />
-            <img src="/duly/pictures/claim.png" width="900" height="740" loading="lazy" decoding="async" alt="What it said: All tests pass. What happened: the tests passed, then three files changed, and no test ran after that. Below are two buttons: Run the tests now, and It's fine, leave it." />
+            <img src="/duly/pictures/claim.png" width="900" height="740" loading="lazy" decoding="async" alt="What it said: All tests pass. What happened: the tests passed, then three files changed, and no test ran after that. Below are three buttons: Run the tests now, It's fine, leave it, and Duly is wrong here." />
           </picture>
         </figure>
     </div>
@@ -149,10 +179,135 @@
 
   <section class="section">
     <div class="wrap over">
+      <h2 class="reveal">Where would you use it?</h2>
+      <p>Wherever an AI changes code and somebody has to stand behind it. The cases are made up. What Duly does in them is real.</p>
+      <fieldset class="cases" aria-label="What do you do?">
+        <input type="radio" name="for" id="for-alone" checked />
+        <input type="radio" name="for" id="for-agency" />
+        <input type="radio" name="for" id="for-shop" />
+        <input type="radio" name="for" id="for-finance" />
+        <input type="radio" name="for" id="for-health" />
+        <input type="radio" name="for" id="for-office" />
+        <div class="picks"><label for="for-alone">I build alone</label><label for="for-agency">Agencies</label><label for="for-shop">Online shops</label><label for="for-finance">Finance</label><label for="for-health">Health</label><label for="for-office">Big companies</label></div>
+        <div class="case case-alone">
+          <h3>You are the whole team.</h3>
+          <p>Nobody else will notice. So it has to be you, at eleven at night, with an AI that sounds sure.</p>
+          <p class="way">Invoicing app, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Add yearly plans to the checkout.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
+        <li><b>You push</b><span>It sounded sure.</span></li>
+        <li class="no"><b>A customer writes</b><span>The code that charges changed after the last test.</span></li>
+      </ol>
+          <p class="way">Invoicing app, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
+        <li class="no"><b>Duly shows it</b><span>The tests ran before its last change.</span></li>
+        <li><b>You press once</b><span>Duly runs them in a copy, and one fails.</span></li>
+        <li><b>You push</b><span>After the fix, with everything green.</span></li>
+      </ol>
+        </div>
+        <div class="case case-agency">
+          <h3>&ldquo;Who checked this?&rdquo;</h3>
+          <p>A client may never ask. When one does, &ldquo;the AI said so&rdquo; isn't an answer.</p>
+          <p class="way">Hotel booking, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Move the booking form to the new design.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;The form works as before.&rdquo;</span></li>
+        <li><b>You deliver</b><span>You write that it was tested.</span></li>
+        <li class="no"><b>The client asks</b><span>Two old checks of the form were taken out. Nobody saw it.</span></li>
+      </ol>
+          <p class="way">Hotel booking, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;The form works as before.&rdquo;</span></li>
+        <li class="no"><b>Duly shows it</b><span>Two checks that were there before are gone.</span></li>
+        <li><b>You run the old ones</b><span>Duly puts them back in a copy, and tries the new form.</span></li>
+        <li><b>A colleague signs</b><span>In a browser, with a fingerprint. You can show who looked.</span></li>
+      </ol>
+        </div>
+        <div class="case case-shop">
+          <h3>One price, used in many places.</h3>
+          <p>A small change to a price reaches the checkout, the coupons and the refunds.</p>
+          <p class="way">Online store, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Give members ten percent off.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;Members get their discount.&rdquo;</span></li>
+        <li><b>It goes online</b><span>The shop looks fine.</span></li>
+        <li class="no"><b>The books are off</b><span>Refunds pay back the full price.</span></li>
+      </ol>
+          <p class="way">Online store, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;Members get their discount.&rdquo;</span></li>
+        <li class="no"><b>Duly draws it</b><span>Three other files use the price, and no test tries the new one.</span></li>
+        <li><b>Your AI gets the words</b><span>You copy them from Duly. It writes the tests, and finds the refunds.</span></li>
+        <li><b>You push</b><span>The whole picture is green.</span></li>
+      </ol>
+        </div>
+        <div class="case case-finance">
+          <h3>Some files nobody changes alone.</h3>
+          <p>Limits, rates and rounding. When one moves, somebody has to know, and somebody has to have said yes.</p>
+          <p class="way">Loan approvals, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Make the interest report faster.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;Same numbers, twice as fast.&rdquo;</span></li>
+        <li><b>It's merged</b><span>900 lines, read in one evening.</span></li>
+        <li class="no"><b>A limit moved</b><span>And nobody can say who allowed it.</span></li>
+      </ol>
+          <p class="way">Loan approvals, with Duly</p>
+      <ol class="line">
+        <li><b>You set a rule</b><span>Leave the limits alone.</span></li>
+        <li class="no"><b>Duly says broken</b><span>It names the file, and the work it happened in.</span></li>
+        <li><b>It's put back</b><span>Your AI gets the words for it.</span></li>
+        <li><b>A person signs</b><span>With a name, a fingerprint and the day.</span></li>
+      </ol>
+        </div>
+        <div class="case case-health">
+          <h3>Its test only knows what it knows.</h3>
+          <p>An AI mostly writes the tests for its own work. They try what it thought of, and nothing else.</p>
+          <p class="way">Patient portal, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Add children to the dose calculator.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;Tested, and it works.&rdquo;</span></li>
+        <li><b>The tests are green</b><span>It wrote them itself, just now.</span></li>
+        <li class="no"><b>Nobody read them</b><span>They try one age.</span></li>
+      </ol>
+          <p class="way">Patient portal, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;Tested, and it works.&rdquo;</span></li>
+        <li class="no"><b>Duly says whose test</b><span>Shown only by a test that your AI wrote for this.</span></li>
+        <li><b>You read that test</b><span>It's one press away, and it's short.</span></li>
+        <li><b>The one who knows decides</b><span>A pharmacist approves it, or sends it back.</span></li>
+      </ol>
+        </div>
+        <div class="case case-office">
+          <h3>The Monday report is a script now.</h3>
+          <p>Somebody in the team had an AI write it. It's useful, it runs every week, and no engineer ever saw it.</p>
+          <p class="way">Sales report, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Fill in the Monday report by itself.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;The report is ready.&rdquo;</span></li>
+        <li><b>It runs every week</b><span>Everybody trusts it.</span></li>
+        <li class="no"><b>A number was wrong</b><span>Since the first Monday. Nothing ever tested it.</span></li>
+      </ol>
+          <p class="way">Sales report, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;The report is ready.&rdquo;</span></li>
+        <li class="no"><b>Duly says it plainly</b><span>No test uses the file that adds up the regions.</span></li>
+        <li><b>You ask for one</b><span>With words you copy. You don't have to read code.</span></li>
+        <li><b>A colleague signs</b><span>Somebody who knows the numbers.</span></li>
+      </ol>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap over">
       <h2 class="reveal">What a push would reach.</h2>
       <p>
-        Red is trouble nobody has dealt with. Green is dealt with. Duly finds both in your files and in
-        Git, without an AI and without guessing.
+        Your change is in the middle. The closer something is to it, the more it needs you. Red is trouble
+        nobody has dealt with, and green is dealt with. Duly finds both in your files and in Git, without
+        an AI and without guessing.
       </p>
       <div class="two">
         <figure class="shot">
@@ -160,7 +315,7 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/reach-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/reach.avif" type="image/avif" />
-            <img src="/duly/pictures/reach.png" width="760" height="861" loading="lazy" decoding="async" alt="Rings around the change, red in the middle. 3 things need you before you push: a file that was to be left alone, a file nobody checked, and a file no test reaches." />
+            <img src="/duly/pictures/reach.png" width="760" height="611" loading="lazy" decoding="async" alt="3 things need you before you push. On a red ring around the change: a file that was to be left alone, a file nobody checked, and a file no test reaches. Further out, in blue: three test files and three other files that use what changed." />
           </picture>
         </figure>
         <figure class="shot">
@@ -168,7 +323,7 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/green-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/green.avif" type="image/avif" />
-            <img src="/duly/pictures/green.png" width="760" height="861" loading="lazy" decoding="async" alt="The same rings, all green. Nothing needs you before you push. 4 test files passed after the last change." />
+            <img src="/duly/pictures/green.png" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. 4 test files passed after the last change." />
           </picture>
         </figure>
       </div>
@@ -178,18 +333,38 @@
   <section class="section">
     <div class="wrap tell">
       <div>
+        <h2 class="reveal">You tried it, and said yes.</h2>
+        <p>
+          When your AI finishes a step, Duly checks that one step. What you wrote back in the chat stands
+          beside it, word for word.
+        </p>
+        <p>It counts when you press. Your AI can't press for you.</p>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/step-small.avif" type="image/avif" />
+            <source srcset="/duly/pictures/step.avif" type="image/avif" />
+            <img src="/duly/pictures/step.png" width="900" height="690" loading="lazy" decoding="async" alt="One step, called Refunds and the members' price. A test passed after its last change. Under it is what was said after it: Yes, the refunds are right. Next, show the discount on the receipt too. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+          </picture>
+        </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
         <h2 class="reveal">What it brought along.</h2>
         <p>
-          Duly lists the MCP servers, skills and packages a project uses, and compares them on your Mac
-          with a list of known attacks.
+          One list of the MCP servers, skills and packages your projects and your AI use, and, where
+          your Mac still knows, who brought each one in. Duly compares them with a list of known attacks.
         </p>
-        <p>Click one to see where it came from. A server or a skill can be taken out, and put back.</p>
+        <p>A server or a skill can be taken out, and put back. Duly asks before it looks beyond your projects.</p>
       </div>
       <figure class="shot">
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/uses-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/uses.avif" type="image/avif" />
-            <img src="/duly/pictures/uses.png" width="900" height="690" loading="lazy" decoding="async" alt="What a project uses: two MCP servers, no skills and 91 packages. One server, called mail, is red, because it was in a known attack." />
+            <img src="/duly/pictures/uses.png" width="760" height="686" loading="lazy" decoding="async" alt="Everything two projects use: two MCP servers and 135 packages, each package a small square. One server, called mail, is red, because it was in a known attack." />
           </picture>
         </figure>
     </div>
@@ -229,7 +404,7 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/approved-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/approved.avif" type="image/avif" />
-            <img src="/duly/pictures/approved.png" width="900" height="340" loading="lazy" decoding="async" alt="Approved. You allowed this: it changed deploy/shop.toml. It put the file back the way it was. I looked. It is signed with your fingerprint. Anybody can see if your words are changed." />
+            <img src="/duly/pictures/approved.png" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It changed deploy/store.toml. You said: It put the file back the way it was. I looked. It is signed with your fingerprint. Anybody can see if it's changed later." />
           </picture>
         </figure>
       </div>
@@ -263,9 +438,10 @@
           we can't read what we keep of it. What you copy into an email or save as a file isn't locked.
         </p>
         <ul class="plain">
-          <li>It reads only the projects you tick.</li>
+          <li>It reads only the projects you tick, and you can keep it out of any file or folder in them.</li>
           <li>It never stops your AI, or a push. It shows you, and you decide.</li>
           <li>It doesn't say the work is right. It says what was checked, and what wasn't. When it can't tell, it says that.</li>
+          <li>It doesn't replace the reviews and approvals your company or the law asks for. It shows what was checked, and who looked.</li>
           <li>It checks work by Claude Code, Codex, and ChatGPT in projects on your Mac. Work by Cursor it can show, but not prove.</li>
         </ul>
       </div>
@@ -273,7 +449,7 @@
           <picture>
             <source media="(max-width: 720px)" srcset="/duly/pictures/choose-small.avif" type="image/avif" />
             <source srcset="/duly/pictures/choose.avif" type="image/avif" />
-            <img src="/duly/pictures/choose.png" width="900" height="500" loading="lazy" decoding="async" alt="What may Duly look at? Your AI worked in these projects. Duly knows only their names until you choose. Two of four projects are ticked." />
+            <img src="/duly/pictures/choose.png" width="900" height="690" loading="lazy" decoding="async" alt="What may Duly look at? Your AI worked in these projects. Duly knows only their names until you choose. Six of seven projects are ticked: Loan approvals, Patient portal, Online store, Hotel booking, Sales report and Invoicing app." />
           </picture>
         </figure>
     </div>
