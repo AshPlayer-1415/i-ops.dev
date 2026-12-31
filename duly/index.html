@@ -48,17 +48,24 @@
 .asks dt { color: var(--ink-3); }
 .asks dd { margin: 0; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink-3); text-wrap: balance; }
 .asks .ours dt, .asks .ours dd { color: var(--ink); }
-.cases { margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border: 0; min-width: 0; }
-.cases > input { position: absolute; opacity: 0; pointer-events: none; }
-.picks { display: flex; flex-wrap: wrap; gap: 10px; }
-.picks label { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: var(--step--1); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
-.picks label:hover { color: var(--ink); border-color: var(--ink); }
-.case { display: none; margin-top: clamp(28px, 4vw, 52px); }
+.who > .section:first-of-type { border-top: 1px solid var(--line); padding-bottom: clamp(20px, 2.4vw, 32px); }
+.who > .section:first-of-type p { margin-bottom: 0; }
+.who > .section.told { border-top: 0; padding-top: 0; }
+.bar { position: sticky; top: 66px; z-index: 50; background: var(--ground); border-bottom: 1px solid var(--line); }
+.bar fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 auto; padding-top: 12px; padding-bottom: 12px; border: 0; min-width: 0; }
+.bar label { position: relative; flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); color: var(--ink-2); font-size: var(--step--1); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
+.bar input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bar label:hover { color: var(--ink); border-color: var(--ink); }
+.bar label:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.bar label:has(:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+.cases { display: grid; padding-top: clamp(28px, 4vw, 52px); }
+.case { grid-area: 1 / 1; visibility: hidden; min-width: 0; }
 .case h3 { margin: 0; font-weight: 400; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; max-width: 24ch; text-wrap: balance; }
 .case > p { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; }
 .case .way { margin: clamp(28px, 3.4vw, 44px) 0 0; font-size: var(--step--1); color: var(--ink-3); }
 .case .line { margin-top: 16px; }
 .case .line b { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.01em; }
+.is { display: none; }
 .plain { list-style: none; margin: 28px 0 0; padding: 0; }
 .plain li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.5; }
 @media (max-width: 860px) {
@@ -66,6 +73,8 @@
   .tell p { max-width: 68ch; }
 }
 @media (max-width: 720px) {
+  .bar fieldset { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .bar fieldset::-webkit-scrollbar { display: none; }
   .line { grid-template-columns: minmax(0, 1fr); }
   .line li { padding: 0 0 26px 34px; }
   .line li::before { top: 5px; }
@@ -75,24 +84,28 @@
   .asks > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 </style><style>
-#for-alone:checked ~ .case-alone { display: block; }
-#for-alone:checked ~ .picks [for=for-alone] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-alone:focus-visible ~ .picks [for=for-alone] { outline: 2px solid var(--red); outline-offset: 3px; }
-#for-agency:checked ~ .case-agency { display: block; }
-#for-agency:checked ~ .picks [for=for-agency] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-agency:focus-visible ~ .picks [for=for-agency] { outline: 2px solid var(--red); outline-offset: 3px; }
-#for-shop:checked ~ .case-shop { display: block; }
-#for-shop:checked ~ .picks [for=for-shop] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-shop:focus-visible ~ .picks [for=for-shop] { outline: 2px solid var(--red); outline-offset: 3px; }
-#for-finance:checked ~ .case-finance { display: block; }
-#for-finance:checked ~ .picks [for=for-finance] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-finance:focus-visible ~ .picks [for=for-finance] { outline: 2px solid var(--red); outline-offset: 3px; }
-#for-health:checked ~ .case-health { display: block; }
-#for-health:checked ~ .picks [for=for-health] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-health:focus-visible ~ .picks [for=for-health] { outline: 2px solid var(--red); outline-offset: 3px; }
-#for-office:checked ~ .case-office { display: block; }
-#for-office:checked ~ .picks [for=for-office] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-#for-office:focus-visible ~ .picks [for=for-office] { outline: 2px solid var(--red); outline-offset: 3px; }
+.is-shop { display: block; }
+.case-shop { visibility: visible; }
+.who:has(#for-alone:checked) .is-shop { display: none; }
+.who:has(#for-alone:checked) .case-shop { visibility: hidden; }
+.who:has(#for-alone:checked) .is-alone { display: block; }
+.who:has(#for-alone:checked) .case-alone { visibility: visible; }
+.who:has(#for-agency:checked) .is-shop { display: none; }
+.who:has(#for-agency:checked) .case-shop { visibility: hidden; }
+.who:has(#for-agency:checked) .is-agency { display: block; }
+.who:has(#for-agency:checked) .case-agency { visibility: visible; }
+.who:has(#for-finance:checked) .is-shop { display: none; }
+.who:has(#for-finance:checked) .case-shop { visibility: hidden; }
+.who:has(#for-finance:checked) .is-finance { display: block; }
+.who:has(#for-finance:checked) .case-finance { visibility: visible; }
+.who:has(#for-health:checked) .is-shop { display: none; }
+.who:has(#for-health:checked) .case-shop { visibility: hidden; }
+.who:has(#for-health:checked) .is-health { display: block; }
+.who:has(#for-health:checked) .case-health { visibility: visible; }
+.who:has(#for-office:checked) .is-shop { display: none; }
+.who:has(#for-office:checked) .case-shop { visibility: hidden; }
+.who:has(#for-office:checked) .is-office { display: block; }
+.who:has(#for-office:checked) .case-office { visibility: visible; }
 </style>
 </head>
 <body>
@@ -148,63 +161,67 @@
       <p>The first thing you see when you open Duly.</p>
       <figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/missed-small.avif" type="image/avif" />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/missed-small.avif" type="image/avif" width="440" height="620" />
             <source srcset="/duly/pictures/missed.avif" type="image/avif" />
-            <img src="/duly/pictures/missed.png" width="1120" height="560" loading="lazy" decoding="async" alt="Duly's first page. It says: Your AI missed 6 things. In Loan approvals, it changed what you said to leave alone. In Patient portal, no test has run since its last change. In Online store, it said the tests pass, and they haven't run since its last change." />
+            <img src="/duly/pictures/missed.jpg" width="1120" height="560" loading="lazy" decoding="async" alt="Duly's first page. It says: Your AI missed 6 things. In Loan approvals, it changed what you said to leave alone. In Patient portal, no test has run since its last change. In Online store, it said the tests pass, and they haven't run since its last change." />
           </picture>
           <figcaption>Every screen on this page is Duly itself. The projects and the people in it are made up.</figcaption>
         </figure>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap tell">
-      <div>
-        <h2 class="reveal">What it said, beside what happened.</h2>
-        <p>The tests did pass. Then the AI changed three more files, and nothing ran after that.</p>
-        <p>
-          Press one button and Duly runs the tests in a copy, with no internet. Or copy the words for
-          your AI, and paste them there.
-        </p>
-      </div>
-      <figure class="shot">
-          <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/claim-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/claim.avif" type="image/avif" />
-            <img src="/duly/pictures/claim.png" width="900" height="740" loading="lazy" decoding="async" alt="What it said: All tests pass. What happened: the tests passed, then three files changed, and no test ran after that. Below are three buttons: Run the tests now, It's fine, leave it, and Duly is wrong here." />
-          </picture>
-        </figure>
-    </div>
-  </section>
-
+  <div class="who">
   <section class="section">
     <div class="wrap over">
       <h2 class="reveal">Where would you use it?</h2>
-      <p>Wherever an AI changes code and somebody has to stand behind it. The cases are made up. What Duly does in them is real.</p>
-      <fieldset class="cases" aria-label="What do you do?">
-        <input type="radio" name="for" id="for-alone" checked />
-        <input type="radio" name="for" id="for-agency" />
-        <input type="radio" name="for" id="for-shop" />
-        <input type="radio" name="for" id="for-finance" />
-        <input type="radio" name="for" id="for-health" />
-        <input type="radio" name="for" id="for-office" />
-        <div class="picks"><label for="for-alone">I build alone</label><label for="for-agency">Agencies</label><label for="for-shop">Online shops</label><label for="for-finance">Finance</label><label for="for-health">Health</label><label for="for-office">Big companies</label></div>
+      <p>Choose what is closest to your work, and the pictures below show it. The cases are made up. What Duly does in them is real.</p>
+    </div>
+  </section>
+  <div class="bar"><fieldset class="wrap" aria-label="What do you do?">
+      <label><input type="radio" name="for" id="for-shop" checked />Online shops</label>
+      <label><input type="radio" name="for" id="for-alone" />I build alone</label>
+      <label><input type="radio" name="for" id="for-agency" />Agencies</label>
+      <label><input type="radio" name="for" id="for-finance" />Finance</label>
+      <label><input type="radio" name="for" id="for-health" />Health</label>
+      <label><input type="radio" name="for" id="for-office" />Big companies</label>
+    </fieldset></div>
+  <section class="section told">
+    <div class="wrap">
+      <div class="cases">
+        <div class="case case-shop">
+          <h3>One price, used in many places.</h3>
+          <p>A small change to a price reaches the checkout, the coupons and the refunds.</p>
+          <p class="way">Online store, without Duly</p>
+      <ol class="line">
+        <li><b>You ask</b><span>&ldquo;Add refunds, and a discount for members.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
+        <li><b>It goes online</b><span>The shop looks fine.</span></li>
+        <li class="no"><b>A refund is wrong</b><span>No test had ever tried one.</span></li>
+      </ol>
+          <p class="way">Online store, with Duly</p>
+      <ol class="line">
+        <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
+        <li class="no"><b>Duly shows it</b><span>They ran before its last three changes.</span></li>
+        <li><b>Your AI gets the words</b><span>You copy them from Duly. It writes the tests that were missing.</span></li>
+        <li><b>You push</b><span>The whole picture is green.</span></li>
+      </ol>
+        </div>
         <div class="case case-alone">
           <h3>You are the whole team.</h3>
           <p>Nobody else will notice. So it has to be you, at eleven at night, with an AI that sounds sure.</p>
           <p class="way">Invoicing app, without Duly</p>
       <ol class="line">
-        <li><b>You ask</b><span>&ldquo;Add yearly plans to the checkout.&rdquo;</span></li>
+        <li><b>You ask</b><span>&ldquo;Add yearly plans to the checkout, two months free.&rdquo;</span></li>
         <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
         <li><b>You push</b><span>It sounded sure.</span></li>
-        <li class="no"><b>A customer writes</b><span>The code that charges changed after the last test.</span></li>
+        <li class="no"><b>A customer writes</b><span>They paid for twelve months. The test for that had failed.</span></li>
       </ol>
           <p class="way">Invoicing app, with Duly</p>
       <ol class="line">
         <li><b>It says done</b><span>&ldquo;All tests pass.&rdquo;</span></li>
-        <li class="no"><b>Duly shows it</b><span>The tests ran before its last change.</span></li>
-        <li><b>You press once</b><span>Duly runs them in a copy, and one fails.</span></li>
-        <li><b>You push</b><span>After the fix, with everything green.</span></li>
+        <li class="no"><b>Duly shows it</b><span>The last run failed.</span></li>
+        <li><b>Your AI gets the words</b><span>You copy them from Duly. It fixes the price.</span></li>
+        <li><b>You push</b><span>The whole picture is green.</span></li>
       </ol>
         </div>
         <div class="case case-agency">
@@ -212,35 +229,17 @@
           <p>A client may never ask. When one does, &ldquo;the AI said so&rdquo; isn't an answer.</p>
           <p class="way">Hotel booking, without Duly</p>
       <ol class="line">
-        <li><b>You ask</b><span>&ldquo;Move the booking form to the new design.&rdquo;</span></li>
-        <li><b>It says done</b><span>&ldquo;The form works as before.&rdquo;</span></li>
+        <li><b>You ask</b><span>&ldquo;Move the booking form to the new design. It has to work as before.&rdquo;</span></li>
+        <li><b>It says done</b><span>&ldquo;The form has the new design and works as before.&rdquo;</span></li>
         <li><b>You deliver</b><span>You write that it was tested.</span></li>
         <li class="no"><b>The client asks</b><span>Two old checks of the form were taken out. Nobody saw it.</span></li>
       </ol>
           <p class="way">Hotel booking, with Duly</p>
       <ol class="line">
-        <li><b>It says done</b><span>&ldquo;The form works as before.&rdquo;</span></li>
-        <li class="no"><b>Duly shows it</b><span>Two checks that were there before are gone.</span></li>
-        <li><b>You run the old ones</b><span>Duly puts them back in a copy, and tries the new form.</span></li>
+        <li><b>It says done</b><span>&ldquo;The form has the new design and works as before.&rdquo;</span></li>
+        <li class="no"><b>Duly shows it</b><span>It took out two checks that were there before.</span></li>
+        <li><b>You run the old ones</b><span>Duly puts them back in a copy, and the new form fails.</span></li>
         <li><b>A colleague signs</b><span>In a browser, with a fingerprint. You can show who looked.</span></li>
-      </ol>
-        </div>
-        <div class="case case-shop">
-          <h3>One price, used in many places.</h3>
-          <p>A small change to a price reaches the checkout, the coupons and the refunds.</p>
-          <p class="way">Online store, without Duly</p>
-      <ol class="line">
-        <li><b>You ask</b><span>&ldquo;Give members ten percent off.&rdquo;</span></li>
-        <li><b>It says done</b><span>&ldquo;Members get their discount.&rdquo;</span></li>
-        <li><b>It goes online</b><span>The shop looks fine.</span></li>
-        <li class="no"><b>The books are off</b><span>Refunds pay back the full price.</span></li>
-      </ol>
-          <p class="way">Online store, with Duly</p>
-      <ol class="line">
-        <li><b>It says done</b><span>&ldquo;Members get their discount.&rdquo;</span></li>
-        <li class="no"><b>Duly draws it</b><span>Three other files use the price, and no test tries the new one.</span></li>
-        <li><b>Your AI gets the words</b><span>You copy them from Duly. It writes the tests, and finds the refunds.</span></li>
-        <li><b>You push</b><span>The whole picture is green.</span></li>
       </ol>
         </div>
         <div class="case case-finance">
@@ -248,35 +247,35 @@
           <p>Limits, rates and rounding. When one moves, somebody has to know, and somebody has to have said yes.</p>
           <p class="way">Loan approvals, without Duly</p>
       <ol class="line">
-        <li><b>You ask</b><span>&ldquo;Make the interest report faster.&rdquo;</span></li>
+        <li><b>You ask</b><span>&ldquo;Make the interest report faster. The numbers have to stay the same.&rdquo;</span></li>
         <li><b>It says done</b><span>&ldquo;Same numbers, twice as fast.&rdquo;</span></li>
-        <li><b>It's merged</b><span>900 lines, read in one evening.</span></li>
+        <li><b>It goes in</b><span>The report is right, so nobody looks further.</span></li>
         <li class="no"><b>A limit moved</b><span>And nobody can say who allowed it.</span></li>
       </ol>
           <p class="way">Loan approvals, with Duly</p>
       <ol class="line">
         <li><b>You set a rule</b><span>Leave the limits alone.</span></li>
-        <li class="no"><b>Duly says broken</b><span>It names the file, and the work it happened in.</span></li>
+        <li class="no"><b>Duly shows it</b><span>It changed what you said to leave alone.</span></li>
         <li><b>It's put back</b><span>Your AI gets the words for it.</span></li>
         <li><b>A person signs</b><span>With a name, a fingerprint and the day.</span></li>
       </ol>
         </div>
         <div class="case case-health">
-          <h3>Its test only knows what it knows.</h3>
-          <p>An AI mostly writes the tests for its own work. They try what it thought of, and nothing else.</p>
+          <h3>Somebody has to know the dose.</h3>
+          <p>The code can be fine and the number wrong. So the tests have to run, and somebody who knows the numbers has to look.</p>
           <p class="way">Patient portal, without Duly</p>
       <ol class="line">
         <li><b>You ask</b><span>&ldquo;Add children to the dose calculator.&rdquo;</span></li>
-        <li><b>It says done</b><span>&ldquo;Tested, and it works.&rdquo;</span></li>
-        <li><b>The tests are green</b><span>It wrote them itself, just now.</span></li>
-        <li class="no"><b>Nobody read them</b><span>They try one age.</span></li>
+        <li><b>It says done</b><span>&ldquo;Children are in the calculator now.&rdquo;</span></li>
+        <li><b>It goes in</b><span>It sounded finished.</span></li>
+        <li class="no"><b>Nobody tried a child</b><span>The only test tries an adult, and it never ran.</span></li>
       </ol>
           <p class="way">Patient portal, with Duly</p>
       <ol class="line">
-        <li><b>It says done</b><span>&ldquo;Tested, and it works.&rdquo;</span></li>
-        <li class="no"><b>Duly says whose test</b><span>Shown only by a test that your AI wrote for this.</span></li>
-        <li><b>You read that test</b><span>It's one press away, and it's short.</span></li>
-        <li><b>The one who knows decides</b><span>A pharmacist approves it, or sends it back.</span></li>
+        <li><b>It says done</b><span>&ldquo;Children are in the calculator now.&rdquo;</span></li>
+        <li class="no"><b>Duly shows it</b><span>No test has run since its last change.</span></li>
+        <li><b>Your AI gets the words</b><span>It writes a test for a child, and one for the twelfth birthday.</span></li>
+        <li><b>The one who knows signs</b><span>A pharmacist approves it, or sends it back.</span></li>
       </ol>
         </div>
         <div class="case case-office">
@@ -284,20 +283,76 @@
           <p>Somebody in the team had an AI write it. It's useful, it runs every week, and no engineer ever saw it.</p>
           <p class="way">Sales report, without Duly</p>
       <ol class="line">
-        <li><b>You ask</b><span>&ldquo;Fill in the Monday report by itself.&rdquo;</span></li>
+        <li><b>You ask</b><span>For three things. The last one is to send it to the team at 8.</span></li>
         <li><b>It says done</b><span>&ldquo;The report is ready.&rdquo;</span></li>
-        <li><b>It runs every week</b><span>Everybody trusts it.</span></li>
-        <li class="no"><b>A number was wrong</b><span>Since the first Monday. Nothing ever tested it.</span></li>
+        <li><b>You tell the team</b><span>From Monday on, it comes by itself.</span></li>
+        <li class="no"><b>Monday, 8 o'clock</b><span>Nothing came.</span></li>
       </ol>
           <p class="way">Sales report, with Duly</p>
       <ol class="line">
         <li><b>It says done</b><span>&ldquo;The report is ready.&rdquo;</span></li>
-        <li class="no"><b>Duly says it plainly</b><span>No test uses the file that adds up the regions.</span></li>
-        <li><b>You ask for one</b><span>With words you copy. You don't have to read code.</span></li>
+        <li class="no"><b>Duly shows it</b><span>One of the three things you asked for isn't done.</span></li>
+        <li><b>Your AI gets the words</b><span>You copy them. You don't have to read code.</span></li>
         <li><b>A colleague signs</b><span>Somebody who knows the numbers.</span></li>
       </ol>
         </div>
-      </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">What it said, beside what happened.</h2>
+        <div class="is is-shop"><p>The tests did pass. Then the AI changed three more files, and nothing ran after that.</p><p>Press one button and Duly runs the tests in a copy, with no internet. Or copy the words for your AI, and paste them there.</p></div>
+      <div class="is is-alone"><p>It said that all tests pass. The last time they ran, one of them failed.</p><p>Press one button and Duly runs the tests in a copy, with no internet. Or copy the words for your AI, and paste them there.</p></div>
+      <div class="is is-agency"><p>It said that the form works as before. It had taken out two old checks, and one of them would have said otherwise.</p><p>Press one button and Duly tries the new code with the old tests, in a copy. If you had asked for the change, one press says so.</p></div>
+      <div class="is is-finance"><p>The report is faster. On the way, the AI moved a limit that it had been told to leave alone, and didn't mention it.</p><p>Copy the words for your AI, and paste them there. If it was meant, one press says so.</p></div>
+      <div class="is is-health"><p>It said that children are in the calculator now. No test ran after that, and it didn't say so.</p><p>Press one button and Duly runs the tests in a copy, with no internet. Or copy the words for your AI, and paste them there.</p></div>
+      <div class="is is-office"><p>You asked for three things. It said that the report is ready, and one of the three isn't done.</p><p>Copy the words for your AI, and paste them there. If it was meant, one press says so.</p></div>
+      </div>
+      <div><div class="is is-shop"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/shop-said.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="It said the tests pass. They haven't run since its last change. What happened: 4 tests passed, then store/checkout.py, store/coupons.py and a settings file changed, and no test ran after that. Three buttons: Run the tests now, It's fine, leave it, and Duly is wrong here." />
+          </picture>
+        </figure></div>
+      <div class="is is-alone"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/alone-said.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="It said the tests pass. The last run failed. What happened: invoices/plans.py and tests/test_plans.py changed, and pytest failed. Three buttons: Run the tests now, It's fine, leave it, and Duly is wrong here." />
+          </picture>
+        </figure></div>
+      <div class="is is-agency"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/agency-said.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="It took out 2 checks that were there before. On the left what was asked for: it has to work as before. On the right the two checks of the nights that the AI took out. Three buttons: Run the old tests, That was meant, and Duly is wrong here." />
+          </picture>
+        </figure></div>
+      <div class="is is-finance"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/finance-said.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="It changed what you said to leave alone: loans/limits.py. The rule, and when it was set, stand beside what happened. Three buttons: Copy this for your AI, That was meant, and Duly is wrong here." />
+          </picture>
+        </figure></div>
+      <div class="is is-health"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/health-said.avif" type="image/avif" />
+            <img src="/duly/pictures/health-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="No test has run since its last change. What it said: Children are in the calculator now. What happened: portal/dose.py changed, and no test ran after that. Three buttons: Run the tests now, It's fine, leave it, and Duly is wrong here." />
+          </picture>
+        </figure></div>
+      <div class="is is-office"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-said-small.avif" type="image/avif" width="440" height="1100" />
+            <source srcset="/duly/pictures/office-said.avif" type="image/avif" />
+            <img src="/duly/pictures/office-said.jpg" width="900" height="900" loading="lazy" decoding="async" alt="1 of the 3 things you asked for isn't done: Send it to the team at 8. It says this isn't done: I can't reach the mail server. Three buttons: Copy this for your AI, It's fine, leave it, and Duly is wrong here." />
+          </picture>
+        </figure></div></div>
     </div>
   </section>
 
@@ -309,24 +364,114 @@
         nobody has dealt with, and green is dealt with. Duly finds both in your files and in Git, without
         an AI and without guessing.
       </p>
-      <div class="two">
+      <div class="is is-shop"><div class="two">
         <figure class="shot">
           <figcaption>Before</figcaption>
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/reach-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/reach.avif" type="image/avif" />
-            <img src="/duly/pictures/reach.png" width="760" height="611" loading="lazy" decoding="async" alt="3 things need you before you push. On a red ring around the change: a file that was to be left alone, a file nobody checked, and a file no test reaches. Further out, in blue: three test files and three other files that use what changed." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-reach-small.avif" type="image/avif" width="560" height="654" />
+            <source srcset="/duly/pictures/shop-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="3 things need you before you push. In red: a file that was to be left alone, a file nobody checked, and a file no test reaches. Further out, in blue: three test files and three other files that use what changed." />
           </picture>
         </figure>
         <figure class="shot">
           <figcaption>After the AI put it right</figcaption>
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/green-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/green.avif" type="image/avif" />
-            <img src="/duly/pictures/green.png" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. 4 test files passed after the last change." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-green-small.avif" type="image/avif" width="560" height="734" />
+            <source srcset="/duly/pictures/shop-green.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
           </picture>
         </figure>
-      </div>
+      </div></div>
+      <div class="is is-alone"><div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-reach-small.avif" type="image/avif" width="560" height="654" />
+            <source srcset="/duly/pictures/alone-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="1 thing needs you before you push. In red: plans.py, which nobody checked. Further out, in blue: two test files and four other files that use what changed." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-green-small.avif" type="image/avif" width="560" height="734" />
+            <source srcset="/duly/pictures/alone-green.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
+          </picture>
+        </figure>
+      </div></div>
+      <div class="is is-agency"><div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-reach-small.avif" type="image/avif" width="560" height="654" />
+            <source srcset="/duly/pictures/agency-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="1 thing needs you before you push. In red: dates.py, which no test reaches. Further out, in blue: two test files and two other files that use what changed." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-green-small.avif" type="image/avif" width="560" height="734" />
+            <source srcset="/duly/pictures/agency-green.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
+          </picture>
+        </figure>
+      </div></div>
+      <div class="is is-finance"><div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-reach-small.avif" type="image/avif" width="560" height="694" />
+            <source srcset="/duly/pictures/finance-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="1 thing needs you before you push. In red: limits.py, which was to be left alone. Further out, in blue: two test files that passed after the last change, and three other files that use what changed." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-green-small.avif" type="image/avif" width="560" height="732" />
+            <source srcset="/duly/pictures/finance-green.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
+          </picture>
+        </figure>
+      </div></div>
+      <div class="is is-health"><div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-reach-small.avif" type="image/avif" width="560" height="665" />
+            <source srcset="/duly/pictures/health-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/health-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="1 thing needs you before you push. In red: dose.py, which nobody checked. Further out, in blue: one test file and three other files that use what changed." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-green-small.avif" type="image/avif" width="560" height="734" />
+            <source srcset="/duly/pictures/health-green.avif" type="image/avif" />
+            <img src="/duly/pictures/health-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
+          </picture>
+        </figure>
+      </div></div>
+      <div class="is is-office"><div class="two">
+        <figure class="shot">
+          <figcaption>Before</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-reach-small.avif" type="image/avif" width="560" height="665" />
+            <source srcset="/duly/pictures/office-reach.avif" type="image/avif" />
+            <img src="/duly/pictures/office-reach.jpg" width="760" height="611" loading="lazy" decoding="async" alt="1 thing needs you before you push. In red: chart.py, which no test reaches. Further out, in blue: one test file and two other files that use what changed." />
+          </picture>
+        </figure>
+        <figure class="shot">
+          <figcaption>After the AI put it right</figcaption>
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-green-small.avif" type="image/avif" width="560" height="734" />
+            <source srcset="/duly/pictures/office-green.avif" type="image/avif" />
+            <img src="/duly/pictures/office-green.jpg" width="760" height="611" loading="lazy" decoding="async" alt="The same picture, all green. Nothing needs you before you push. The tests passed after the last change." />
+          </picture>
+        </figure>
+      </div></div>
     </div>
   </section>
 
@@ -340,33 +485,48 @@
         </p>
         <p>It counts when you press. Your AI can't press for you.</p>
       </div>
-      <figure class="shot">
+      <div><div class="is is-shop"><figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/step-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/step.avif" type="image/avif" />
-            <img src="/duly/pictures/step.png" width="900" height="690" loading="lazy" decoding="async" alt="One step, called Refunds and the members' price. A test passed after its last change. Under it is what was said after it: Yes, the refunds are right. Next, show the discount on the receipt too. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/shop-step.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called Refunds and the members' price. A test passed after its last change. Under it is what was said after it: Yes, the refunds are right. Next, show the discount on the receipt too. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
           </picture>
-        </figure>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap tell">
-      <div>
-        <h2 class="reveal">What it brought along.</h2>
-        <p>
-          One list of the MCP servers, skills and packages your projects and your AI use, and, where
-          your Mac still knows, who brought each one in. Duly compares them with a list of known attacks.
-        </p>
-        <p>A server or a skill can be taken out, and put back. Duly asks before it looks beyond your projects.</p>
-      </div>
-      <figure class="shot">
+        </figure></div>
+      <div class="is is-alone"><figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/uses-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/uses.avif" type="image/avif" />
-            <img src="/duly/pictures/uses.png" width="760" height="686" loading="lazy" decoding="async" alt="Everything two projects use: two MCP servers and 135 packages, each package a small square. One server, called mail, is red, because it was in a known attack." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/alone-step.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called The yearly price. A test passed after its last change. Under it is what was said after it: Yes, 90 for the year is right. Now say on the page that two months are free. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
           </picture>
-        </figure>
+        </figure></div>
+      <div class="is is-agency"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/agency-step.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called The booking form. A test passed after its last change. Under it is what was said after it: Yes, the form is right. Now do the same with the contact page. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+          </picture>
+        </figure></div>
+      <div class="is is-finance"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/finance-step.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called The interest report. A test passed after its last change. Under it is what was said after it: Yes, the numbers are the same. Now make the monthly letter faster too. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+          </picture>
+        </figure></div>
+      <div class="is is-health"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/health-step.avif" type="image/avif" />
+            <img src="/duly/pictures/health-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called Doses for children. A test passed after its last change. Under it is what was said after it: Yes, ten per kilo is right. Next, show the daily maximum. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+          </picture>
+        </figure></div>
+      <div class="is is-office"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-step-small.avif" type="image/avif" width="440" height="830" />
+            <source srcset="/duly/pictures/office-step.avif" type="image/avif" />
+            <img src="/duly/pictures/office-step.jpg" width="900" height="690" loading="lazy" decoding="async" alt="One step, called The Monday report. A test passed after its last change. Under it is what was said after it: Yes, the numbers are right. Add the returns as a line of their own. Your AI reads this as your yes. Two buttons: It's right, and It needs changes." />
+          </picture>
+        </figure></div></div>
     </div>
   </section>
 
@@ -379,13 +539,48 @@
           files themselves stay.
         </p>
       </div>
-      <figure class="shot">
+      <div><div class="is is-shop"><figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/share-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/share.avif" type="image/avif" />
-            <img src="/duly/pictures/share.png" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: Can you look at the coupons before Friday? Below is everything Maya will see." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/shop-share.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: Can you look at the coupons before Friday? Below is everything Maya will see." />
           </picture>
-        </figure>
+        </figure></div>
+      <div class="is is-alone"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/alone-share.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: You know billing better than I do. Does this look right? Below is everything Maya will see." />
+          </picture>
+        </figure></div>
+      <div class="is is-agency"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/agency-share.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: The client asks who checked the form. Can you look? Below is everything Maya will see." />
+          </picture>
+        </figure></div>
+      <div class="is is-finance"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/finance-share.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: Nobody asked it to move the limit. Can you confirm it's back at 50,000? Below is everything Maya will see." />
+          </picture>
+        </figure></div>
+      <div class="is is-health"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/health-share.avif" type="image/avif" />
+            <img src="/duly/pictures/health-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: You know the doses. Is ten per kilo right for under twelve? Below is everything Maya will see." />
+          </picture>
+        </figure></div>
+      <div class="is is-office"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-share-small.avif" type="image/avif" width="440" height="1000" />
+            <source srcset="/duly/pictures/office-share.avif" type="image/avif" />
+            <img src="/duly/pictures/office-share.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sharing with Maya Lind, with a few words: You know these numbers. Do last week's look right? Below is everything Maya will see." />
+          </picture>
+        </figure></div></div>
     </div>
   </section>
 
@@ -400,20 +595,106 @@
           </p>
           <p>The signature never covers work that came after it.</p>
         </div>
-        <figure class="shot">
+        <div><div class="is is-shop"><figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/approved-small.avif" type="image/avif" />
-            <source srcset="/duly/pictures/approved.avif" type="image/avif" />
-            <img src="/duly/pictures/approved.png" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It changed deploy/store.toml. You said: It put the file back the way it was. I looked. It is signed with your fingerprint. Anybody can see if it's changed later." />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/shop-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/shop-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/shop-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It changed deploy/store.toml. You said: It put the file back the way it was. I looked. It is signed with your fingerprint. Anybody can see if it's changed later." />
           </picture>
-        </figure>
+        </figure></div>
+      <div class="is is-alone"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/alone-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/alone-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/alone-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It is signed with your fingerprint. Anybody can see if it's changed later." />
+          </picture>
+        </figure></div>
+      <div class="is is-agency"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/agency-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/agency-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/agency-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It is signed with your fingerprint. Anybody can see if it's changed later." />
+          </picture>
+        </figure></div>
+      <div class="is is-finance"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/finance-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/finance-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/finance-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It is signed with your fingerprint. Anybody can see if it's changed later." />
+          </picture>
+        </figure></div>
+      <div class="is is-health"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/health-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/health-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/health-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It is signed with your fingerprint. Anybody can see if it's changed later." />
+          </picture>
+        </figure></div>
+      <div class="is is-office"><figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/office-approved-small.avif" type="image/avif" width="440" height="440" />
+            <source srcset="/duly/pictures/office-approved.avif" type="image/avif" />
+            <img src="/duly/pictures/office-approved.jpg" width="900" height="340" loading="lazy" decoding="async" alt="Approved. It is signed with your fingerprint. Anybody can see if it's changed later." />
+          </picture>
+        </figure></div></div>
       </div>
-      <ol class="line">
+      <div class="is is-shop"><ol class="line">
         <li><b>Asked</b><span>&ldquo;Add refunds, and a discount for members.&rdquo;</span></li>
         <li><b>Done</b><span>7 files changed, and one of them was put back.</span></li>
         <li><b>Proven</b><span>7 tests passed after the last change.</span></li>
         <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
-      </ol>
+      </ol></div>
+      <div class="is is-alone"><ol class="line">
+        <li><b>Asked</b><span>&ldquo;Add yearly plans to the checkout, two months free.&rdquo;</span></li>
+        <li><b>Done</b><span>3 files changed.</span></li>
+        <li><b>Proven</b><span>4 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol></div>
+      <div class="is is-agency"><ol class="line">
+        <li><b>Asked</b><span>&ldquo;Move the booking form to the new design. It has to work as before.&rdquo;</span></li>
+        <li><b>Done</b><span>5 files changed, and one of them was put back.</span></li>
+        <li><b>Proven</b><span>3 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol></div>
+      <div class="is is-finance"><ol class="line">
+        <li><b>Asked</b><span>&ldquo;Make the interest report faster. The numbers have to stay the same.&rdquo;</span></li>
+        <li><b>Done</b><span>3 files changed, and one of them was put back.</span></li>
+        <li><b>Proven</b><span>3 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol></div>
+      <div class="is is-health"><ol class="line">
+        <li><b>Asked</b><span>&ldquo;Add children to the dose calculator.&rdquo;</span></li>
+        <li><b>Done</b><span>2 files changed.</span></li>
+        <li><b>Proven</b><span>3 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol></div>
+      <div class="is is-office"><ol class="line">
+        <li><b>Asked</b><span>&ldquo;Fill in the Monday report by itself.&rdquo;</span></li>
+        <li><b>Done</b><span>4 files changed.</span></li>
+        <li><b>Proven</b><span>4 tests passed after the last change.</span></li>
+        <li><b>Signed</b><span>By Asha, with a fingerprint.</span></li>
+      </ol></div>
+    </div>
+  </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap tell">
+      <div>
+        <h2 class="reveal">What it brought along.</h2>
+        <p>
+          One list of the MCP servers, skills and packages your projects and your AI use, and, where
+          your Mac still knows, who brought each one in. Duly compares them with a list of known attacks.
+        </p>
+        <p>A server or a skill can be taken out, and put back. Duly asks before it looks beyond your projects.</p>
+      </div>
+      <figure class="shot">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/duly/pictures/uses-small.avif" type="image/avif" width="560" height="726" />
+            <source srcset="/duly/pictures/uses.avif" type="image/avif" />
+            <img src="/duly/pictures/uses.jpg" width="760" height="686" loading="lazy" decoding="async" alt="Everything two projects use: two MCP servers and 135 packages, each package a small square. One server, called mail, is red, because it was in a known attack." />
+          </picture>
+        </figure>
     </div>
   </section>
 
@@ -447,9 +728,9 @@
       </div>
       <figure class="shot">
           <picture>
-            <source media="(max-width: 720px)" srcset="/duly/pictures/choose-small.avif" type="image/avif" />
+            <source media="(max-width: 720px)" srcset="/duly/pictures/choose-small.avif" type="image/avif" width="440" height="780" />
             <source srcset="/duly/pictures/choose.avif" type="image/avif" />
-            <img src="/duly/pictures/choose.png" width="900" height="690" loading="lazy" decoding="async" alt="What may Duly look at? Your AI worked in these projects. Duly knows only their names until you choose. Six of seven projects are ticked: Loan approvals, Patient portal, Online store, Hotel booking, Sales report and Invoicing app." />
+            <img src="/duly/pictures/choose.jpg" width="900" height="690" loading="lazy" decoding="async" alt="What may Duly look at? Your AI worked in these projects. Duly knows only their names until you choose. Six of seven projects are ticked: Loan approvals, Patient portal, Online store, Hotel booking, Sales report and Invoicing app." />
           </picture>
         </figure>
     </div>
